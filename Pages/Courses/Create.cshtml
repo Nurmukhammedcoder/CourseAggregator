@@ -1,0 +1,176 @@
+﻿@page
+@model CourseAggregator.Pages.Courses.CreateModel
+@{
+    ViewData["Title"] = "Добавить курс";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-header bg-success text-white">
+                    <h4 class="mb-0"><i class="bi bi-plus-circle"></i> Добавить новый курс</h4>
+                </div>
+                <div class="card-body">
+                    <form method="post">
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                        <div class="row g-3">
+                            <!-- Название -->
+                            <div class="col-12">
+                                <label asp-for="Course.Title" class="form-label"></label>
+                                <input asp-for="Course.Title" class="form-control"
+                                       placeholder="Введите название курса">
+                                <span asp-validation-for="Course.Title" class="text-danger"></span>
+                            </div>
+
+                            <!-- Описание -->
+                            <div class="col-12">
+                                <label asp-for="Course.Description" class="form-label"></label>
+                                <textarea asp-for="Course.Description" class="form-control"
+                                          rows="4" placeholder="Опишите курс"></textarea>
+                                <span asp-validation-for="Course.Description" class="text-danger"></span>
+                            </div>
+
+                            <!-- URL и изображение -->
+                            <div class="col-md-6">
+                                <label asp-for="Course.Url" class="form-label"></label>
+                                <input asp-for="Course.Url" class="form-control"
+                                       placeholder="https://example.com/course">
+                                <span asp-validation-for="Course.Url" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="Course.ImageUrl" class="form-label"></label>
+                                <input asp-for="Course.ImageUrl" class="form-control"
+                                       placeholder="https://example.com/image.jpg">
+                                <span asp-validation-for="Course.ImageUrl" class="text-danger"></span>
+                            </div>
+
+                            <!-- Цена -->
+                            <div class="col-md-6">
+                                <label asp-for="Course.Price" class="form-label"></label>
+                                <div class="input-group">
+                                    <input asp-for="Course.Price" class="form-control"
+                                           placeholder="0">
+                                    <span class="input-group-text">₽</span>
+                                </div>
+                                <span asp-validation-for="Course.Price" class="text-danger"></span>
+                                <small class="text-muted">Введите 0 для бесплатного курса</small>
+                            </div>
+
+                            <!-- Платформа и категория -->
+                            <div class="col-md-6">
+                                <label asp-for="Course.PlatformId" class="form-label"></label>
+                                <select asp-for="Course.PlatformId" class="form-select"
+                                        asp-items="Model.Platforms">
+                                    <option value="">Выберите платформу</option>
+                                </select>
+                                <span asp-validation-for="Course.PlatformId" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="Course.CategoryId" class="form-label"></label>
+                                <select asp-for="Course.CategoryId" class="form-select"
+                                        asp-items="Model.Categories">
+                                    <option value="">Выберите категорию</option>
+                                </select>
+                                <span asp-validation-for="Course.CategoryId" class="text-danger"></span>
+                            </div>
+
+                            <!-- Язык и сложность -->
+                            <div class="col-md-6">
+                                <label asp-for="Course.Language" class="form-label"></label>
+                                <select asp-for="Course.Language" class="form-select">
+                                    <option value="Русский">Русский</option>
+                                    <option value="English">English</option>
+                                    <option value="Українська">Українська</option>
+                                    <option value="Deutsch">Deutsch</option>
+                                    <option value="Español">Español</option>
+                                </select>
+                                <span asp-validation-for="Course.Language" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="Course.Difficulty" class="form-label"></label>
+                                <select asp-for="Course.Difficulty" class="form-select"
+                                        asp-items="Model.DifficultyLevels">
+                                </select>
+                                <span asp-validation-for="Course.Difficulty" class="text-danger"></span>
+                            </div>
+
+                            <!-- Продолжительность -->
+                            <div class="col-md-6">
+                                <label asp-for="Course.DurationHours" class="form-label"></label>
+                                <div class="input-group">
+                                    <input asp-for="Course.DurationHours" class="form-control"
+                                           placeholder="40">
+                                    <span class="input-group-text">часов</span>
+                                </div>
+                                <span asp-validation-for="Course.DurationHours" class="text-danger"></span>
+                            </div>
+
+                            <!-- Дата публикации -->
+                            <div class="col-md-6">
+                                <label asp-for="Course.PublishedDate" class="form-label"></label>
+                                <input asp-for="Course.PublishedDate" class="form-control"
+                                       type="date">
+                                <span asp-validation-for="Course.PublishedDate" class="text-danger"></span>
+                            </div>
+
+                            <!-- Активность -->
+                            <div class="col-12">
+                                <div class="form-check">
+                                    <input asp-for="Course.IsActive" class="form-check-input">
+                                    <label asp-for="Course.IsActive" class="form-check-label">
+                                        Курс активен и отображается в поиске
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Кнопки -->
+                        <div class="mt-4">
+                            <div class="d-flex justify-content-between">
+                                <a asp-page="Index" class="btn btn-outline-secondary">
+                                    <i class="bi bi-arrow-left"></i> Назад к списку
+                                </a>
+                                <button type="submit" class="btn btn-success">
+                                    <i class="bi bi-check-circle"></i> Добавить курс
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Подсказки -->
+            <div class="card mt-4">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="bi bi-lightbulb"></i> Советы по заполнению</h5>
+                </div>
+                <div class="card-body">
+                    <ul class="mb-0">
+                        <li>Укажите точную ссылку на страницу курса на платформе</li>
+                        <li>Добавьте качественное изображение для привлечения внимания</li>
+                        <li>Четко опишите, чему научатся студенты на курсе</li>
+                        <li>Укажите реальную продолжительность и сложность</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        // Установить сегодняшнюю дату по умолчанию
+        document.addEventListener('DOMContentLoaded', function() {
+            const dateField = document.getElementById('Course_PublishedDate');
+            if (dateField && !dateField.value) {
+                const today = new Date().toISOString().split('T')[0];
+                dateField.value = today;
+            }
+        });
+    </script>
+}

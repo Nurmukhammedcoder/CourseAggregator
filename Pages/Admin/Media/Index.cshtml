@@ -1,0 +1,54 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Медиатека";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<!-- Вывод сообщений (для отладки) -->
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+}
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+}
+
+<div class="card mb-4">
+    <div class="card-header">Загрузить новое изображение</div>
+    <div class="card-body">
+        <form method="post" enctype="multipart/form-data" asp-page-handler="Upload">
+            <div class="mb-3">
+                <input type="file" asp-for="UploadFile" class="form-control" />
+                <span asp-validation-for="UploadFile" class="text-danger"></span>
+            </div>
+            <button type="submit" class="btn btn-primary">
+                <i class="bi bi-upload"></i> Загрузить
+            </button>
+        </form>
+    </div>
+</div>
+
+<!-- Список файлов -->
+<div class="row">
+    @foreach (var m in Model.MediaList)
+    {
+        <div class="col-md-3 mb-3">
+            <div class="card">
+                <img src="@m.FilePath" class="card-img-top" style="height: 150px; object-fit: cover;" />
+                <div class="card-body">
+                    <p class="card-text small">@m.FileName</p>
+                    <p class="card-text"><small class="text-muted">@((m.FileSize / 1024).ToString("N0")) KB</small></p>
+                    <form method="post" asp-page-handler="Delete">
+                        <input type="hidden" name="id" value="@m.Id" />
+                        <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Удалить?')">
+                            <i class="bi bi-trash"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    }
+</div>

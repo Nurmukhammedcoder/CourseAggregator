@@ -1,0 +1,73 @@
+﻿@page
+@model DuplicatesModel
+@{
+    ViewData["Title"] = "Дубликаты курсов";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+}
+
+@* Кнопка запуска поиска дубликатов *@
+<form method="post" asp-page-handler="Detect">
+    <button type="submit" class="btn btn-primary mb-3">
+        <i class="bi bi-search"></i> Запустить поиск дубликатов
+    </button>
+</form>
+
+@if (!Model.DuplicateGroups.Any())
+{
+    <div class="alert alert-info">Дубликатов не обнаружено.</div>
+}
+else
+{
+    foreach (var group in Model.DuplicateGroups)
+    {
+        <div class="card mb-4">
+            <div class="card-header">
+                <strong>Группа #@group.Id</strong> (обнаружена @group.DetectedAt.ToLocalTime())
+            </div>
+            <div class="card-body">
+                <table class="table table-sm">
+                    <thead>
+                        <tr>
+                            <th>Название</th>
+                            <th>Платформа</th>
+                            <th>Цена</th>
+                            <th>Отзывы</th>
+                            <th>Действие</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var cd in group.CourseDuplicates)
+                        {
+                            <tr>
+                                <td>@cd.Course.Title</td>
+                                <td>@cd.Course.Platform?.Name</td>
+                                <td>@cd.Course.Price.ToString("N0") ₽</td>
+                                <td>@cd.Course.ReviewsCount</td>
+                                <td>
+                                    <form method="post" asp-page-handler="Merge" style="display:inline">
+                                        <input type="hidden" name="groupId" value="@group.Id" />
+                                        <input type="hidden" name="canonicalCourseId" value="@cd.Course.Id" />
+                                        <button type="submit" class="btn btn-sm btn-success"
+                                                onclick="return confirm('Сделать этот курс основным и удалить остальные?')">
+                                            Сделать основным
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+                <form method="post" asp-page-handler="Ignore">
+                    <input type="hidden" name="groupId" value="@group.Id" />
+                    <button type="submit" class="btn btn-sm btn-secondary">Игнорировать группу</button>
+                </form>
+            </div>
+        </div>
+    }
+}

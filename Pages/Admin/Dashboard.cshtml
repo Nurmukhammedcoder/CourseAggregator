@@ -1,0 +1,82 @@
+﻿@page
+@model DashboardModel
+@{
+    ViewData["Title"] = "Панель управления";
+}
+
+<h1><i class="bi bi-speedometer2"></i> @ViewData["Title"]</h1>
+
+<div class="row mt-4">
+    <div class="col-md-3">
+        <div class="card text-white bg-primary mb-3">
+            <div class="card-header">Новые курсы за неделю</div>
+            <div class="card-body">
+                <h5 class="card-title display-6">@Model.DashboardData.NewCoursesCount</h5>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-warning mb-3">
+            <div class="card-header">Жалобы (новые)</div>
+            <div class="card-body">
+                <h5 class="card-title display-6">@Model.DashboardData.PendingReportsCount</h5>
+                <a asp-page="/Admin/Reports" class="text-white">Перейти</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-danger mb-3">
+            <div class="card-header">Битые ссылки</div>
+            <div class="card-body">
+                <h5 class="card-title display-6">@Model.DashboardData.CoursesWithBrokenLinks</h5>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-secondary mb-3">
+            <div class="card-header">Курсы без изображения</div>
+            <div class="card-body">
+                <h5 class="card-title display-6">@Model.DashboardData.CoursesWithoutImage</h5>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">Топ курсов по кликам</div>
+            <div class="card-body">
+                <ul class="list-group">
+                    @foreach (var c in Model.DashboardData.TopCoursesByClicks)
+                    {
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            @c.Title
+                            <span class="badge bg-primary rounded-pill">@c.ClicksCount</span>
+                        </li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">Последние жалобы</div>
+            <div class="card-body">
+                <ul class="list-group">
+                    @foreach (var r in Model.DashboardData.RecentReports)
+                    {
+                        <li class="list-group-item">
+                            <strong>@r.Course?.Title</strong> - @r.Type.GetDisplayName()
+                            <span class="badge bg-@(r.Status switch {
+                                ReportStatus.New => "danger",
+                                ReportStatus.InProgress => "warning",
+                                _ => "success"
+                            })">@r.Status.GetDisplayName()</span>
+                        </li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>

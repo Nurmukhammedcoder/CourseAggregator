@@ -1,0 +1,32 @@
+﻿@page
+@model SubscriptionsModel
+@{
+    ViewData["Title"] = "Мои подписки";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+}
+
+<p>Выберите категории, о новых курсах в которых вы хотите получать уведомления на email.</p>
+
+<form method="post">
+    <div class="row">
+        @foreach (var cat in Model.AllCategories)
+        {
+            <div class="col-md-4">
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" name="SelectedCategoryIds" value="@cat.Id"
+                           id="cat_@cat.Id" checked="@(Model.SubscribedCategoryIds.Contains(cat.Id))" />
+                    <label class="form-check-label" for="cat_@cat.Id">
+                        @cat.Name
+                    </label>
+                </div>
+            </div>
+        }
+    </div>
+    <button type="submit" class="btn btn-primary mt-3">Сохранить</button>
+</form>

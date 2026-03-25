@@ -1,0 +1,91 @@
+﻿@page "{id:int}"
+@model EditModel
+@{
+    ViewData["Title"] = "Редактировать курс";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<hr />
+<div class="row">
+    <div class="col-md-8">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Course.Id" />
+
+            <div class="form-group mb-3">
+                <label asp-for="Course.Title" class="control-label"></label>
+                <input asp-for="Course.Title" class="form-control" />
+                <span asp-validation-for="Course.Title" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Course.Description" class="control-label"></label>
+                <textarea asp-for="Course.Description" class="form-control" rows="5"></textarea>
+                <span asp-validation-for="Course.Description" class="text-danger"></span>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 form-group mb-3">
+                    <label asp-for="Course.Url" class="control-label"></label>
+                    <input asp-for="Course.Url" class="form-control" />
+                    <span asp-validation-for="Course.Url" class="text-danger"></span>
+                </div>
+                <div class="col-md-6 form-group mb-3">
+                    <label asp-for="Course.ImageUrl" class="control-label"></label>
+                    <input asp-for="Course.ImageUrl" class="form-control" />
+                    <span asp-validation-for="Course.ImageUrl" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-4 form-group mb-3">
+                    <label asp-for="Course.Price" class="control-label"></label>
+                    <input asp-for="Course.Price" class="form-control" />
+                    <span asp-validation-for="Course.Price" class="text-danger"></span>
+                </div>
+                <div class="col-md-4 form-group mb-3">
+                    <label asp-for="Course.PlatformId" class="control-label"></label>
+                    <select asp-for="Course.PlatformId" class="form-control" asp-items="Model.Platforms">
+                        <option value="">-- Выберите платформу --</option>
+                    </select>
+                </div>
+                <div class="col-md-4 form-group mb-3">
+                    <label asp-for="Course.CategoryId" class="control-label"></label>
+                    <select asp-for="Course.CategoryId" class="form-control" asp-items="Model.Categories">
+                        <option value="">-- Выберите категорию --</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-4 form-group mb-3">
+                    <label asp-for="Course.Language" class="control-label"></label>
+                    <input asp-for="Course.Language" class="form-control" />
+                </div>
+                <div class="col-md-4 form-group mb-3">
+                    <label asp-for="Course.DurationHours" class="control-label"></label>
+                    <input asp-for="Course.DurationHours" class="form-control" />
+                </div>
+                <div class="col-md-4 form-group mb-3">
+                    <label asp-for="Course.Difficulty" class="control-label"></label>
+                    <select asp-for="Course.Difficulty" class="form-control" asp-items="Model.DifficultyLevels"></select>
+                </div>
+            </div>
+
+            <div class="form-group form-check mb-3">
+                <input asp-for="Course.IsActive" class="form-check-input" />
+                <label asp-for="Course.IsActive" class="form-check-label"></label>
+            </div>
+
+            <div class="form-group">
+                <button type="submit" class="btn btn-primary">Сохранить</button>
+                <a asp-page="./Details" asp-route-id="@Model.Course.Id" class="btn btn-secondary">Отмена</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
